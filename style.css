@@ -108,8 +108,27 @@ header h1,.site-title { font-size:clamp(1.4rem,4vw,2.2rem); color:var(--red); te
 
 /* Site identity*/
 header { align-items:flex-start; }
-.site-brand { display:flex; flex-direction:column; align-items:flex-start; }
-.site-icon { display:block; width:200px; max-width:100%; height:auto; margin-top:0px; }
+.site-brand {
+    display: grid;
+    grid-template-columns: auto;
+    width: max-content;
+    min-width: 0;
+    position: relative;
+}
+
+.site-brand h1,
+.site-brand .site-title {
+    white-space: nowrap;
+}
+.site-icon {
+    display: block;
+    width: 0;
+    min-width: 100%;
+    height: auto;
+    margin-top: -5px;
+    pointer-events: none;
+    transition: transform .18s ease;
+}
 .zoom-description, .zoom-arrows { display:none; }
 .zoom-image:target .zoom-open { inset:8vh auto 10vh 6vw; width:59vw; height:82vh; }
 .zoom-image:target .zoom-open img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
